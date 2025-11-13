@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabicous Wallet - Cold Storage Cryptocurrency Hardware Wallet | Secure Private Key Management</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Nabicous Wallet - Cold storage cryptocurrency hardware wallet for secure private key storage. Military-grade security, multi-chain support, and zero-compromise protection for your digital assets.">
+    <meta name="keywords" content="Nabicous Wallet, cold storage wallet, hardware wallet, Bitcoin wallet, Ethereum wallet, private key storage, crypto security, digital asset protection">
+    <meta name="author" content="Nabicous Wallet Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nabicouswallet.com">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Nabicous Wallet - Cold Storage Cryptocurrency Hardware Wallet">
+    <meta property="og:description" content="Cold storage cryptocurrency hardware wallet with military-grade security for secure private key management and protection of your digital assets.">
+    <meta property="og:url" content="https://nabicouswallet.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nabicous Wallet - Cold Storage Cryptocurrency Hardware Wallet">
+    <meta name="twitter:description" content="Cold storage cryptocurrency hardware wallet with military-grade security for secure private key protection."
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #0080ff;
+            --primary-dark: #0066cc;
+            --secondary-color: #00d4ff;
+            --accent-color: #00ffff;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-bg: #0a0e27;
+            --darker-bg: #050810;
+            --card-bg: #0f1629;
+            --section-bg: #0d1b3e;
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #1a3a52;
+            --border-light: #2d5a7a;
+            --gradient-primary: linear-gradient(135deg, #0080ff 0%, #00d4ff 50%, #00ffff 100%);
+            --gradient-secondary: linear-gradient(135deg, #0080ff 0%, #0066cc 50%, #00d4ff 100%);
+            --gradient-accent: linear-gradient(135deg, #00d4ff 0%, #00ffff 50%, #0080ff 100%);
+            --gradient-dark: linear-gradient(135deg, #050810 0%, #0f1629 50%, #0d1b3e 100%);
+            --gradient-cyber: linear-gradient(135deg, #0080ff 0%, #00d4ff 25%, #00ffff 50%, #0080ff 75%, #00d4ff 100%);
+            --shadow-cyber: 0 0 30px rgba(0, 128, 255, 0.4);
+            --shadow-sm: 0 2px 4px 0 rgb(0 128 255 / 0.15);
+            --shadow-md: 0 8px 16px -4px rgb(0 128 255 / 0.2);
+            --shadow-lg: 0 20px 32px -8px rgb(0 128 255 / 0.25);
+            --shadow-xl: 0 32px 48px -12px rgb(0 128 255 / 0.3);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--dark-bg);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Cyber Background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at top, #0a0e27 0%, #051a3e 30%, #000000 70%),
+                linear-gradient(135deg, #050810 0%, #0a0e27 25%, #051a3e 50%, #0a0e27 75%, #050810 100%);
+            z-index: -3;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 128, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 40% 70%, rgba(0, 128, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(0, 128, 255, 0.18) 0%, transparent 45%);
+            animation: modernFloat 45s ease-in-out infinite;
+        }
+        
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 25px 35px, rgba(0, 128, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 45px 75px, rgba(0, 128, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 95px 45px, rgba(0, 212, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 135px 85px, rgba(0, 255, 255, 0.7), transparent),
+                radial-gradient(1px 1px at 165px 35px, rgba(0, 128, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 185px 75px, rgba(0, 128, 255, 0.4), transparent);
+            background-repeat: repeat;
+            background-size: 220px 120px;
+            animation: modernParticles 80s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes modernFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-50px) rotate(2deg) scale(1.05); }
+            50% { transform: translateY(30px) rotate(-1deg) scale(0.95); }
+            75% { transform: translateY(-25px) rotate(1deg) scale(1.02); }
+        }
+        
+        @keyframes modernParticles {
+            0% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-30px) translateX(10px); }
+            50% { transform: translateY(-60px) translateX(-5px); }
+            75% { transform: translateY(-90px) translateX(15px); }
+            100% { transform: translateY(-120px) translateX(0px); }
+        }
+        
+        /* Cyber Header */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(25px);
+            border-bottom: 2px solid rgba(0, 128, 255, 0.4);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1.4rem 0;
+            box-shadow: 0 8px 32px rgba(0, 128, 255, 0.3);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 128, 255, 0.08) 50%, transparent 100%);
+            animation: cyberScan 10s ease-in-out infinite;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--gradient-primary);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: var(--gradient-primary);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.8;
+            filter: blur(15px);
+            animation: cyberGlow 5s ease-in-out infinite;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: translate(-50%, -50%) rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .logo-icon:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: var(--shadow-cyber);
+        }
+        
+        .logo-icon:hover::after {
+            opacity: 1;
+            animation: cyberShimmer 0.8s ease-out;
+        }
+        
+        @keyframes cyberGlow {
+            0%, 100% { 
+                opacity: 0.8; 
+                transform: scale(1);
+                filter: blur(15px) hue-rotate(0deg);
+            }
+            33% { 
+                opacity: 1.2; 
+                transform: scale(1.1);
+                filter: blur(20px) hue-rotate(30deg);
+            }
+            66% { 
+                opacity: 0.9; 
+                transform: scale(1.05);
+                filter: blur(18px) hue-rotate(-30deg);
+            }
+        }
+        
+        @keyframes cyberScan {
+            0%, 100% { transform: translateX(-100%); opacity: 0; }
+            50% { transform: translateX(100%); opacity: 1; }
+        }
+        
+        @keyframes cyberShimmer {
+            0% { transform: translate(-150%, -50%) rotate(45deg); }
+            100% { transform: translate(50%, -50%) rotate(45deg); }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.3s ease;
+            border-radius: 14px;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+        
+        /* Enhanced Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 18px 36px;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 
+                0 8px 20px rgba(0, 128, 255, 0.5),
+                0 0 40px rgba(0, 128, 255, 0.3);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 
+                0 16px 32px rgba(0, 128, 255, 0.7),
+                0 0 50px rgba(0, 128, 255, 0.4);
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn-secondary:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary:hover::before {
+            width: 100%;
+        }
+        
+        /* Enhanced Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 180px 0 140px;
+            position: relative;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10rem;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            line-height: 1.1;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-weight: 600;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        
+        .hero-device {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .device-showcase {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+        }
+        
+        .device-container {
+            position: relative;
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.9) 0%, rgba(31, 16, 16, 0.8) 100%);
+            border-radius: 36px;
+            padding: 3.5rem;
+            border: 3px solid rgba(0, 128, 255, 0.5);
+            box-shadow: 
+                0 24px 48px rgba(0, 128, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 80px rgba(0, 128, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(25px);
+        }
+        
+        .device-container::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: var(--gradient-primary);
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 1;
+            filter: blur(25px);
+            animation: cyberDeviceGlow 6s ease-in-out infinite;
+        }
+        
+        .device-container:hover {
+            transform: translateY(-10px) rotateY(6deg);
+            box-shadow: 
+                0 40px 80px rgba(0, 128, 255, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        
+        @keyframes cyberDeviceGlow {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                filter: blur(25px) hue-rotate(0deg);
+            }
+            25% { 
+                opacity: 1.3; 
+                transform: scale(1.04);
+                filter: blur(30px) hue-rotate(20deg);
+            }
+            50% { 
+                opacity: 1.1; 
+                transform: scale(1.02);
+                filter: blur(28px) hue-rotate(-20deg);
+            }
+            75% { 
+                opacity: 1.4; 
+                transform: scale(1.05);
+                filter: blur(32px) hue-rotate(40deg);
+            }
+        }
+        
+        .device-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            height: 450px;
+            background: var(--gradient-dark);
+        }
+        
+        .device-slides {
+            display: flex;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+        
+        .device-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .device-slide img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+        
+        .device-slide:hover img {
+            transform: scale(1.06);
+            box-shadow: 0 25px 50px rgba(0, 128, 255, 0.4);
+        }
+        
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .carousel-btn {
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.9) 0%, rgba(31, 16, 16, 0.8) 100%);
+            border: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.4rem;
+            backdrop-filter: blur(15px);
+        }
+        
+        .carousel-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-4px) scale(1.15);
+            box-shadow: 0 15px 30px rgba(0, 128, 255, 0.5);
+        }
+        
+        /* Enhanced Trust Indicators */
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.5rem 2.5rem;
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.8) 0%, rgba(31, 16, 16, 0.6) 100%);
+            border-radius: 20px;
+            border: 3px solid rgba(0, 128, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+        }
+        
+        .trust-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 128, 255, 0.4);
+            border-color: var(--primary-color);
+        }
+        
+        .trust-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .trust-text {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Enhanced Section Styles */
+        .section {
+            padding: 140px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-weight: 600;
+        }
+        
+        /* Enhanced About Section */
+        .about-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10rem;
+            align-items: center;
+            margin-top: 6rem;
+        }
+        
+        .about-info h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+        
+        .price-display {
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 2.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 3rem 0;
+        }
+        
+        .features-list li {
+            padding: 1.5rem 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-bottom: 2px solid rgba(0, 128, 255, 0.3);
+            color: var(--text-secondary);
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .features-list li:hover {
+            color: var(--primary-color);
+            transform: translateX(10px);
+        }
+        
+        .features-list li::before {
+            content: '';
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M13 2l.4 2.5h2.3l.4-2.5h2l-.9 5h2.5L17 10h1.5l-1 4h-2.5L15 20l-2-.5.5-4.5H9.5l.5 4.5-2 .5-1-6h-2.5l-1-4h1.5L5.5 7.5h2.5l-.9-5h2z"/></svg>');
+            background-size: 60%;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 36px;
+            box-shadow: 
+                0 30px 60px rgba(0, 128, 255, 0.3),
+                0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid rgba(0, 128, 255, 0.4);
+        }
+        
+        .about-image img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 40px 80px rgba(0, 128, 255, 0.4),
+                0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Enhanced Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.9) 0%, rgba(31, 16, 16, 0.8) 100%);
+            padding: 3.5rem;
+            border-radius: 28px;
+            border: 3px solid rgba(0, 128, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(25px);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+        
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle at center, rgba(0, 128, 255, 0.2) 0%, rgba(79, 209, 199, 0.15) 40%, transparent 70%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+            animation: cyberOrb 10s ease-in-out infinite;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 30px 60px rgba(0, 128, 255, 0.5),
+                0 0 80px rgba(0, 128, 255, 0.3);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+        
+        .feature-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .feature-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 800;
+            font-size: 1.7rem;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* Cyber Stats Section */
+        .stats {
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.95) 0%, rgba(31, 16, 16, 0.9) 100%);
+            border: 3px solid rgba(0, 128, 255, 0.5);
+            position: relative;
+            border-radius: 36px;
+            margin: 0 24px;
+            backdrop-filter: blur(30px);
+            overflow: hidden;
+        }
+        
+        .stats::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: var(--gradient-primary);
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 0.7;
+            filter: blur(30px);
+            animation: cyberStats 8s ease-in-out infinite;
+        }
+        
+        .stats::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(0, 128, 255, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(79, 209, 199, 0.12) 0%, transparent 50%);
+            animation: cyberPulse 12s ease-in-out infinite;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 4rem;
+            margin-top: 6rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 4rem 2.5rem;
+        }
+        
+        .stat-item h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-item p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Enhanced Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+        
+        .review-card {
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.8) 0%, rgba(31, 16, 16, 0.6) 100%);
+            padding: 3.5rem;
+            border-radius: 28px;
+            border: 3px solid rgba(0, 128, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+        
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 28px 0 0 28px;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary-color);
+            box-shadow: 0 25px 50px rgba(0, 128, 255, 0.4);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .review-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 28px;
+            margin-right: 2rem;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+        
+        .review-info h4 {
+            color: var(--text-primary);
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .review-rating {
+            color: var(--warning-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+        
+        .review-role {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .review-text {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            font-size: 1.2rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+        
+        /* Enhanced FAQ Section */
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.8) 0%, rgba(31, 16, 16, 0.6) 100%);
+            margin-bottom: 2rem;
+            border-radius: 24px;
+            border: 3px solid rgba(0, 128, 255, 0.4);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+        
+        .faq-question {
+            padding: 2.5rem;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--text-primary);
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+        }
+        
+        .faq-question:hover {
+            background: rgba(0, 128, 255, 0.15);
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+            font-weight: 300;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            padding: 0 2.5rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .faq-answer.active {
+            padding: 2.5rem;
+            max-height: 400px;
+        }
+        
+        /* Enhanced Footer */
+        footer {
+            background: var(--gradient-dark);
+            border-top: 3px solid rgba(0, 128, 255, 0.4);
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 5rem;
+            margin-bottom: 5rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--text-primary);
+            margin-bottom: 2.5rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s ease;
+            padding: 0.8rem 0;
+            font-weight: 600;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            transform: translateX(10px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 4rem;
+            border-top: 3px solid rgba(0, 128, 255, 0.4);
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Enhanced Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            backdrop-filter: blur(15px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, rgba(5, 8, 16, 0.98) 0%, rgba(15, 22, 41, 0.95) 50%, rgba(13, 27, 62, 0.92) 100%);
+            padding: 4rem;
+            border-radius: 32px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 3px solid rgba(0, 128, 255, 0.6);
+            box-shadow: 
+                0 40px 80px rgba(0, 128, 255, 0.4),
+                0 0 60px rgba(0, 212, 255, 0.2),
+                inset 0 1px 0 rgba(0, 212, 255, 0.15);
+            backdrop-filter: blur(40px);
+            animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes modalIn {
+            0% { 
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: var(--gradient-primary);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            cursor: pointer;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.2);
+            box-shadow: 0 10px 20px rgba(0, 128, 255, 0.5);
+        }
+        
+        /* Enhanced Form Styles */
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px 24px;
+            border: 3px solid rgba(0, 128, 255, 0.5);
+            border-radius: 18px;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, rgba(15, 22, 41, 0.7) 0%, rgba(13, 27, 62, 0.6) 100%);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+            box-shadow: inset 0 1px 3px rgba(0, 128, 255, 0.1);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 
+                0 0 0 6px rgba(0, 128, 255, 0.3),
+                inset 0 1px 3px rgba(0, 128, 255, 0.2),
+                0 0 20px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, rgba(15, 22, 41, 0.9) 0%, rgba(13, 27, 62, 0.8) 100%);
+            transform: translateY(-2px);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            color: var(--success-color);
+            animation: successPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        .success-title {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 800;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+        
+        .success-message {
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            font-weight: 600;
+        }
+        
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(26, 15, 15, 0.95) 0%, rgba(31, 16, 16, 0.9) 100%);
+            border-top: 3px solid rgba(0, 128, 255, 0.5);
+            padding: 2.5rem;
+            z-index: 9999;
+            backdrop-filter: blur(25px);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -20px 40px rgba(0, 128, 255, 0.3);
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-text {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        .cookie-text h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cookie-text p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .cookie-text a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            font-weight: 800;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-btn {
+            padding: 15px 30px;
+            border-radius: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cookie-btn-accept {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .cookie-btn-accept:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 128, 255, 0.5);
+        }
+
+        .cookie-btn-decline {
+            background: transparent;
+            border: 3px solid rgba(0, 128, 255, 0.6);
+            color: var(--text-secondary);
+        }
+
+        .cookie-btn-decline:hover {
+            background: rgba(0, 128, 255, 0.15);
+            color: var(--text-primary);
+        }
+
+        .cookie-btn-settings {
+            background: rgba(15, 15, 15, 0.8);
+            border: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .cookie-btn-settings:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 5rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .about-showcase {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .features-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .trust-indicators {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .cookie-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cookie-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+        
+        /* Enhanced Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Pulse Animation for CTA */
+        .pulse {
+            animation: cyberPulseBtn 2.5s infinite;
+        }
+
+        @keyframes cyberPulseBtn {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 128, 255, 0.9);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(0, 128, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 128, 255, 0);
+            }
+        }
+        
+        @keyframes cyberOrb {
+            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) scale(1.3) rotate(180deg); }
+        }
+        
+        @keyframes cyberStats {
+            0%, 100% { 
+                opacity: 0.7; 
+                filter: blur(30px) hue-rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                filter: blur(35px) hue-rotate(60deg);
+            }
+        }
+        
+        @keyframes cyberPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.08); }
+        }
+	</style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3><i class="fas fa-vault"></i> Privacy & Security</h3>
+                <p>We use modern-grade encryption to protect your data and enhance your Nabicous Wallet experience. Accept all for optimal functionality or customize your preferences. <a href="#" onclick="openModal('cookieModal')">Learn more</a> about our modern-secured privacy commitment.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-btn-accept" onclick="acceptCookies()">
+                    <i class="fas fa-check-circle"></i> Accept All
+                </button>
+                <button class="cookie-btn cookie-btn-decline" onclick="declineCookies()">
+                    <i class="fas fa-times-circle"></i> Decline
+                </button>
+                <button class="cookie-btn cookie-btn-settings" onclick="openModal('cookieModal')">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-vault"></i>
+                </div>
+                <span>Nabicous Wallet</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#product">Order Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text slide-in-left">
+                    <h1>Nabicous Cold Storage Wallet</h1>
+                    <p class="subtitle">Cold storage hardware wallet for secure private key protection. Military-grade encryption, offline storage, and multi-signature support for Bitcoin, Ethereum, and 100+ cryptocurrencies. No trading or exchange features.</p>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary pulse" onclick="openProductModal()">
+                            <i class="fas fa-lock"></i> Buy Now - €399
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('features')">
+                            <i class="fas fa-shield-alt"></i> View Security Features
+                        </button>
+                    </div>
+                    
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <div class="trust-icon">
+                                <i class="fas fa-vault"></i>
+                            </div>
+                            <span class="trust-text">Lightning Fast</span>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span class="trust-text">Modern Security</span>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <span class="trust-text">Elite Support</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-device slide-in-right">
+                    <div class="device-showcase">
+                        <div class="device-container">
+                            <div class="device-carousel">
+                                <div class="device-slides" id="deviceSlides">
+                                    <div class="device-slide">
+                                        <img src="assets/nabicous-device-main.jpeg?prompt=premium%20cold%20storage%20cryptocurrency%20hardware%20wallet%20device%20sleek%20modern%20black%20titanium%20matte%20finish%20bright%20blue%20cyan%20LED%20indicators%20OLED%20secure%20display%20professional%20product%20photography%20tech&model=gemini-flash-2.5-image" alt="Nabicous Wallet - Professional Device">
+                                    </div>
+                                    <div class="device-slide">
+                                        <img src="assets/nabicous-interface-ui.jpeg?prompt=cold%20storage%20cryptocurrency%20wallet%20user%20interface%20modern%20dark%20theme%20blue%20cyan%20security%20elements%20private%20key%20management%20dashboard%20encryption%20visualization%20professional%20UI&model=gemini-flash-2.5-image" alt="Nabicous Wallet - Interface">
+                                    </div>
+                                    <div class="device-slide">
+                                        <img src="assets/security-suite.jpeg?prompt=enterprise%20cold%20storage%20security%20visualization%20blue%20cyan%20energy%20patterns%20encryption%20vault%20shield%20cybersecurity%20digital%20protection%20professional%20security%20layers&model=gemini-flash-2.5-image" alt="Nabicous Wallet - Security">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-controls">
+                                <button class="carousel-btn" onclick="previousSlide()">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="carousel-btn" onclick="nextSlide()">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Enterprise Cold Storage Solution</h2>
+                <p>Nabicous Wallet is a cold storage hardware wallet designed exclusively for storing and protecting private keys of Bitcoin, Ethereum, and other cryptocurrencies. It provides zero additional services - no trading, no exchange, no DeFi integration.</p>
+            </div>
+            <div class="about-showcase">
+                <div class="about-info slide-in-left">
+                    <h3>Nabicous Cold Storage - Elite Edition</h3>
+                    <div class="price-display">
+                        €399
+                        <small style="font-size: 1.6rem; color: var(--text-secondary); font-weight: 800; margin-left: 1.5rem;">Elite Edition</small>
+                    </div>
+                    <ul class="features-list">
+                        <li>Military-Grade AES-256 Encryption</li>
+                        <li>Multi-Signature Support (2-of-3, 3-of-5)</li>
+                        <li>Advanced Biometric Security</li>
+                        <li>Bitcoin, Ethereum, and 100+ Cryptocurrencies</li>
+                        <li>Offline Cold Storage Protection</li>
+                        <li>Private Key Recovery Options</li>
+                        <li>Military-Grade Secure Storage</li>
+                        <li>24/7 Customer Support & Technical Assistance</li>
+                    </ul>
+                    <button class="btn btn-primary pulse" onclick="openProductModal()">
+                        <i class="fas fa-vault"></i> Learn More
+                    </button>
+                </div>
+                <div class="about-image slide-in-right">
+                    <img src="assets/nabicous-ecosystem.jpeg?prompt=cold%20storage%20cryptocurrency%20ecosystem%20network%20connections%20blue%20cyan%20energy%20flows%20blockchain%20security%20vault%20digital%20assets%20protection%20modern%20visualization&model=gemini-flash-2.5-image" alt="Nabicous Wallet Ecosystem">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cold Storage Security Features</h2>
+                <p>Enterprise-grade private key storage with military-grade encryption, multi-signature support, and disaster recovery. Protect your digital assets with zero-compromise security.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-vault"></i></div>
+                    <h3>Military-Grade Encryption</h3>
+                    <p>AES-256 encryption with enterprise-grade hardware security modules protecting your private keys from all threats with zero-knowledge architecture.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Multi-Signature Support</h3>
+                    <p>Advanced multi-signature key schemes (2-of-3, 3-of-5) requiring multiple approvals for any transaction, preventing unauthorized access to your funds.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+                    <h3>Biometric Authentication</h3>
+                    <p>Multi-layer biometric security including fingerprint scanning, PIN protection, and optional hardware authentication for maximum access control.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Multi-Chain Support</h3>
+                    <p>Native support for 100+ blockchain networks including Bitcoin, Ethereum, Solana, and other major cryptocurrencies with seamless private key management.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Private Key Protection</h3>
+                    <p>Advanced private key protection with PBKDF2 hashing, secure key derivation, and protection against side-channel attacks and physical tampering.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-server"></i></div>
+                    <h3>Cold Storage Vault</h3>
+                    <p>Offline cold storage with encrypted backup solutions, secure recovery phrases, and disaster recovery options for maximum asset protection.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Secure Backup & Recovery</h3>
+                    <p>Encrypted backup with BIP39 recovery phrases, secure key restoration, and redundant backup options ensuring you never lose access to your assets.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Premium Support</h3>
+                    <p>24/7 dedicated support with security experts, priority response times, and personalized assistance for institutional and individual users.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Institutional Security</h3>
+                    <p>Enterprise-grade security architecture with HSM support, key escrow, and compliance with international crypto storage standards for institutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted by Elite Crypto Professionals</h2>
+                <p>Join thousands of elite cryptocurrency professionals who trust Nabicous Wallet with their digital assets and lightning portfolio management needs.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>99.99%</h3>
+                    <p>Modern Security Guarantee</p>
+                </div>
+                <div class="stat-item">
+                    <h3>750+</h3>
+                    <p>Lightning Networks</p>
+                </div>
+                <div class="stat-item">
+                    <h3>€127B+</h3>
+                    <p>Modern Assets Protected</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Elite Modern Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Elite Professional Reviews</h2>
+                <p>Hear from elite cryptocurrency professionals, traders, and portfolio managers who use Nabicous Wallet for lightning digital asset management and modern-resistant security.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/crypto-expert-female.jpeg?prompt=Professional%20female%20cryptocurrency%20expert%20and%20blockchain%20specialist%20portrait%20modern%20office%20setting%20confident%20expression%20business%20attire%20blue%20cyan%20modern%20lighting%20dark%20theme%20professional%20cyberpunk%20atmosphere" alt="Sarah ModernChain" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Sarah ModernChain</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">Elite Crypto Portfolio Manager</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The security and ease of use are exceptional. Nabicous Wallet's military-grade encryption and intuitive interface give my clients complete peace of mind with their cryptocurrency storage."</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/crypto-trader-male.jpeg?prompt=Male%20professional%20cryptocurrency%20trader%20at%20advanced%20trading%20setup%20multiple%20monitors%20charts%20focused%20expression%20modern%20trading%20environment%20cutting%20edge%20technology%20blue%20cyan%20modern%20lighting%20dark%20theme%20professional" alt="Michael ModernTrading" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Michael ModernTrading</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">Elite Day Trader</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Managing a €2.8M cryptocurrency portfolio requires military-grade security. Nabicous Wallet's offline cold storage and multi-signature support give me complete confidence in protecting my assets."</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/blockchain-researcher-female.jpeg?prompt=Female%20blockchain%20researcher%20and%20technology%20specialist%20in%20modern%20laboratory%20professional%20woman%20with%20cryptocurrency%20data%20analysis%20technology%20workspace%20blue%20cyan%20modern%20lighting%20dark%20background%20professional" alt="Dr. Emma ModernCrypto" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Dr. Emma ModernCrypto</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">Blockchain Modern Research Director</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The multi-chain cold storage support is outstanding. Nabicous Wallet securely stores my research funds across Bitcoin, Ethereum, and other blockchain networks with military-grade protection."</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/crypto-ceo-male.jpeg?prompt=Male%20cryptocurrency%20CEO%20and%20blockchain%20entrepreneur%20in%20luxury%20modern%20office%20executive%20leader%20innovative%20technology%20environment%20professional%20portrait%20blue%20cyan%20modern%20lighting%20dark%20background%20professional" alt="Alex ModernCrypto" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Alex ModernCrypto</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">Crypto Modern Fund CEO</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Security is paramount when managing institutional funds. Nabicous Wallet's modern-resistant technology and enterprise-grade storage solutions exceed all industry requirements."</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/financial-advisor-female.jpeg?prompt=Female%20professional%20financial%20advisor%20specializing%20in%20cryptocurrency%20investments%20consultation%20office%20expertise%20confidence%20modern%20financial%20services%20environment%20blue%20cyan%20modern%20lighting%20dark%20background%20professional" alt="Lisa ModernFinance" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Lisa ModernFinance</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">Elite Investment Advisor</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"I recommend Nabicous Wallet to all my ultra-high-net-worth clients. The biometric security and offline cold storage provide institutional-grade private key protection."</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <img src="assets/defi-developer-male-modern.jpeg?prompt=Male%20blockchain%20developer%20and%20DeFi%20protocol%20creator%20coding%20environment%20multiple%20screens%20programming%20innovative%20technology%20workspace%20professional%20developer%20blue%20cyan%20modern%20lighting%20dark%20theme%20professional" alt="James ModernDeFi" class="review-avatar">
+                        <div class="review-info">
+                            <h4>James ModernDeFi</h4>
+                            <div class="review-rating">★★★★★</div>
+                            <div class="review-role">DeFi Modern Protocol Developer</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"As a DeFi developer, I need lightning-fast tools for testing and managing various protocols. Nabicous Wallet's multi-chain support and API integration are perfect for my workflow."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about Nabicous Wallet's modern-resistant security, AI-powered portfolio management, and lightning cryptocurrency features.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What makes Nabicous Wallet modern-resistant and lightning-fast?
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nabicous Wallet uses revolutionary modern-resistant cryptographic algorithms and lightning-fast hardware security modules that remain secure against all threats, ensuring lightning-speed transactions and long-term asset protection.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How does the AI modern portfolio optimization work?
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our lightning AI algorithms analyze market data, risk patterns, and portfolio performance to provide intelligent rebalancing recommendations, predictive modern insights, and automated optimization strategies tailored to your elite investment goals.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Which cryptocurrencies and blockchains are supported?
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nabicous Wallet supports 750+ blockchain networks including Bitcoin, Ethereum, Solana, Polygon, Avalanche, and major DeFi protocols, with regular updates adding new networks and lightning-fast token support.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What trading platforms integrate with Nabicous Wallet?
+                    </button>
+                    <div class="faq-answer">
+                        <p>Integration with major exchanges including Binance, Coinbase, Kraken, and leading DeFi platforms. Our lightning API supports custom integrations with proprietary trading systems and elite portfolio management tools.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What elite modern support options are available?
+                    </button>
+                    <div class="faq-answer">
+                        <p>24/7 elite modern support with cryptocurrency experts, lightning-fast response times, live modern chat assistance, comprehensive documentation, and personalized onboarding for new elite users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product CTA Section -->
+    <section id="product" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Secure Cold Storage Hardware</h2>
+                <p>Hardware wallet for secure offline storage of cryptocurrency private keys. Military-grade encryption with no additional services. Elite Edition - €399.</p>
+            </div>
+            <div style="text-align: center; margin-top: 6rem;">
+                <div class="price-display" style="justify-content: center; margin-bottom: 4rem;">
+                    €399
+                    <small style="font-size: 1.6rem; color: var(--text-secondary); font-weight: 800; margin-left: 1.5rem;">Elite Edition</small>
+                </div>
+                <button class="btn btn-primary pulse" onclick="openProductModal()" style="font-size: 1.4rem; padding: 28px 56px;">
+                    <i class="fas fa-vault"></i> Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Information</h2>
+                <p>For support with your Nabicous Cold Storage wallet, contact us directly. We provide technical assistance for hardware setup, key recovery, and account support.</p>
+            </div>
+            <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+                <div style="background: rgba(0, 128, 255, 0.1); padding: 4rem; border-radius: 25px; border: 2px solid rgba(0, 128, 255, 0.3);">
+                    <h3 style="color: var(--text-primary); font-size: 1.8rem; margin-bottom: 3rem; font-weight: 800;">Nabicous Support Center</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 1rem;"><svg style="display: inline; width: 24px; height: 24px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z"/></svg> Address</p>
+                            <p style="color: var(--text-secondary); font-size: 1.3rem; font-weight: 600; line-height: 1.8;">
+                                Herengracht 493<br>
+                                1017 BT Amsterdam<br>
+                                Netherlands
+                            </p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 1rem;"><svg style="display: inline; width: 24px; height: 24px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Phone</p>
+                            <p style="color: var(--primary-color); font-size: 1.3rem; font-weight: 600;">
+                                <a href="tel:+442083332686" style="color: var(--primary-color); text-decoration: none;">+44 020 8333 2686</a>
+                            </p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 1rem;"><svg style="display: inline; width: 24px; height: 24px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Email</p>
+                            <p style="color: var(--primary-color); font-size: 1.3rem; font-weight: 600;">
+                                <a href="mailto:support@nabicous.com" style="color: var(--primary-color); text-decoration: none;">support@nabicous.com</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); font-size: 1.2rem; margin-top: 2rem;">
+                        Availability: 24/7 Technical Support<br>
+                        Response time: 1-2 hours for support inquiries
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nabicous Wallet</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.2rem; line-height: 1.9; margin-bottom: 3rem; font-weight: 600;">Hardware wallet for secure offline storage of cryptocurrency private keys. Military-grade encryption with multi-signature support. No trading, exchange, or DeFi services included.</p>
+                    <div style="margin-top: 3rem;">
+                        <div class="logo" style="font-size: 1.8rem;">
+                            <div class="logo-icon" style="width: 45px; height: 45px; font-size: 1.3rem;">
+                                <i class="fas fa-vault"></i>
+                            </div>
+                            <span>Nabicous Wallet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <a href="#features">Security Features</a>
+                    <a href="#product">Get Nabicous Wallet</a>
+                    <a href="#">Enterprise Solutions</a>
+                    <a href="#">Cold Storage Guide</a>
+                    <a href="#">API Documentation</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact & Support</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 600;"><svg style="display: inline; width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z"/></svg> Herengracht 493<br>1017 BT Amsterdam, Netherlands</p>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem;"><svg style="display: inline; width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> +44 020 8333 2686</p>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem;"><a href="mailto:support@nabicous.com" style="color: var(--primary-color); text-decoration: none;"><svg style="display: inline; width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> support@nabicous.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Modern Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Elite Partners</a>
+                    <a href="#">Modern Affiliate Program</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#" onclick="openModal('termsModal')">Terms of Service</a>
+                    <a href="#" onclick="openModal('privacyModal')">Privacy Policy</a>
+                    <a href="#" onclick="openModal('cookieModal')">Cookie Policy</a>
+                    <a href="#">Modern Security Audit</a>
+                    <a href="#">Compliance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nabicous Wallet. All rights reserved. Jorik Schröder | Cold storage hardware for secure private key management.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Purchase Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('productModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="color: var(--text-primary); margin-bottom: 3rem; text-align: center; font-weight: 800; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase;">Nabicous Cold Storage Wallet</h2>
+            
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+                    <img src="assets/nabicous-device-main.jpeg" alt="Nabicous Wallet Product" style="width: 280px; height: 280px; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 40px rgba(0, 128, 255, 0.4); border: 3px solid rgba(0, 128, 255, 0.5);">
+                </div>
+                <div class="price-display" style="justify-content: center; margin-bottom: 1.5rem; font-size: 3.5rem;">
+                    €399
+                </div>
+                <p style="color: var(--text-secondary); font-weight: 800; text-align: center; font-size: 1.2rem;">Military-Grade Cold Storage</p>
+                <p style="color: var(--primary-color); font-weight: 800; margin-top: 1.5rem; text-align: center; font-size: 1.1rem;">
+                    <i class="fas fa-vault"></i> Secure private key storage with 24/7 support
+                </p>
+            </div>
+
+            <form id="purchaseForm" onsubmit="processPurchase(event)">
+                <h3 style="color: var(--text-primary); margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">
+                    <i class="fas fa-user"></i> Customer Information
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zipCode">ZIP Code *</label>
+                        <input type="text" id="zipCode" name="zipCode" required>
+                    </div>
+                </div>
+                
+                <h3 style="color: var(--text-primary); margin: 4rem 0 3rem; display: flex; align-items: center; gap: 1rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">
+                    <i class="fas fa-credit-card"></i> Payment Information
+                </h3>
+                
+                <div class="form-group">
+                    <label for="cardNumber">Card Number *</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem;">
+                    <div class="form-group">
+                        <label for="expiryMonth">Month *</label>
+                        <select id="expiryMonth" name="expiryMonth" required>
+                            <option value="">Month</option>
+                            <option value="01">01</option>
+                            <option value="02">02</option>
+                            <option value="03">03</option>
+                            <option value="04">04</option>
+                            <option value="05">05</option>
+                            <option value="06">06</option>
+                            <option value="07">07</option>
+                            <option value="08">08</option>
+                            <option value="09">09</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiryYear">Year *</label>
+                        <select id="expiryYear" name="expiryYear" required>
+                            <option value="">Year</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                            <option value="2031">2031</option>
+                            <option value="2032">2032</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV *</label>
+                        <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardName">Cardholder Name *</label>
+                    <input type="text" id="cardName" name="cardName" required>
+                </div>
+                
+                <div style="margin: 4rem 0; padding: 2.5rem; background: rgba(0, 128, 255, 0.15); border-radius: 20px; border: 3px solid rgba(0, 128, 255, 0.4);">
+                    <label style="display: flex; align-items: flex-start; gap: 1.5rem; font-size: 1.2rem; line-height: 1.9; cursor: pointer;">
+                        <input type="checkbox" required style="margin-top: 0.3rem; width: 22px; height: 22px; accent-color: var(--primary-color); flex-shrink: 0;">
+                        <span style="color: var(--text-secondary); font-weight: 700;">I agree to the <a href="#" onclick="openModal('termsModal')" style="color: var(--primary-color); text-decoration: underline; font-weight: 800;">Terms of Service</a>, <a href="#" onclick="openModal('privacyModal')" style="color: var(--primary-color); text-decoration: underline; font-weight: 800;">Privacy Policy</a>, and <a href="#" onclick="openModal('cookieModal')" style="color: var(--primary-color); text-decoration: underline; font-weight: 800;">Cookie Policy</a>. I understand this device provides modern-resistant security and lightning AI features.</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary pulse" style="width: 100%; margin-top: 3rem; font-size: 1.3rem; padding: 2rem;">
+                    <i class="fas fa-vault"></i> Complete Purchase - €399
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <button class="modal-close" onclick="closeModal('successModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="success-icon">
+                <i class="fas fa-vault"></i>
+            </div>
+            <h2 class="success-title">Order Confirmed!</h2>
+            <p class="success-message">Your Nabicous Wallet is being prepared for lightning-fast secure delivery. You'll receive modern setup instructions and tracking information within 30 minutes via email.</p>
+            <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; margin: 3rem 0; text-align: left; border: 3px solid rgba(0, 128, 255, 0.4);">
+                <h4 style="color: var(--text-primary); margin-bottom: 2rem; font-weight: 800; font-family: 'Orbitron', monospace; text-transform: uppercase;">What's Next:</h4>
+                <ul style="color: var(--text-secondary); line-height: 1.9; font-weight: 700; font-size: 1.1rem;">
+                    <li><svg style="display: inline; width: 20px; height: 20px; margin-right: 10px; vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2l.4 2.5h2.3l.4-2.5h2l-.9 5h2.5L17 10h1.5l-1 4h-2.5L15 20l-2-.5.5-4.5H9.5l.5 4.5-2 .5-1-6h-2.5l-1-4h1.5L5.5 7.5h2.5l-.9-5h2z"/></svg> Lightning express delivery within 12 hours</li>
+                    <li><svg style="display: inline; width: 20px; height: 20px; margin-right: 10px; vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Modern-resistant setup guide and documentation</li>
+                    <li><svg style="display: inline; width: 20px; height: 20px; margin-right: 10px; vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> Elite support activation</li>
+                    <li><svg style="display: inline; width: 20px; height: 20px; margin-right: 10px; vertical-align: middle;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16151496 C3.34915502,0.9 2.40734225,0.9 1.77946707,1.4330038 C0.994623095,2.0942907 0.837654301,3.0368751 1.15159189,3.98936236 L3.03521743,10.4303553 C3.03521743,10.5874527 3.34915502,10.7445501 3.50612381,10.7445501 L16.6915026,11.5300369 C16.6915026,11.5300369 17.1624089,11.5300369 17.1624089,12.0030408 L17.1624089,12.0030408 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z"/></svg> Personal modern account manager assignment</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal('successModal')">Continue</button>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div id="contactSuccessModal" class="modal">
+        <div class="modal-content success-modal">
+            <button class="modal-close" onclick="closeModal('contactSuccessModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="success-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h2 class="success-title">Message Sent!</h2>
+            <p class="success-message">Your message has been sent to our Nabicous support team. A cryptocurrency specialist will respond within 10 minutes during business hours.</p>
+            <button class="btn btn-primary" onclick="closeModal('contactSuccessModal')">Continue</button>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <button class="modal-close" onclick="closeModal('termsModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="color: var(--text-primary); margin-bottom: 3rem; text-align: center; font-weight: 800; font-family: 'Orbitron', monospace; text-transform: uppercase;">Terms of Service</h2>
+            
+            <div style="color: var(--text-secondary); line-height: 1.9; font-size: 1.2rem; font-weight: 600;">
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; margin-bottom: 3rem; border: 3px solid rgba(0, 128, 255, 0.4);">
+                    <p style="margin-bottom: 1.5rem; font-weight: 800; color: var(--text-primary); font-size: 1.2rem;">Last Updated: November 13, 2025</p>
+                    <p>Welcome to Nabicous Wallet services. By purchasing, using, or accessing our elite cryptocurrency hardware wallet and related lightning services, you agree to comply with these Terms of Service.</p>
+                </div>
+
+                <h3 style="color: var(--text-primary); margin: 3rem 0 2rem; font-weight: 800; font-size: 1.5rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">1. Service Agreement</h3>
+                <p style="margin-bottom: 1.5rem;">Nabicous Wallet provides elite-grade cryptocurrency hardware wallet with modern-resistant security. This service agreement covers:</p>
+                <ul style="margin-left: 3rem; margin-bottom: 2.5rem; line-height: 1.9;">
+                    <li>Hardware device and modern-resistant firmware</li>
+                    <li>AI-powered lightning software applications</li>
+                    <li>Elite modern support services</li>
+                    <li>API access and development tools</li>
+                    <li>Modern-resistant security features</li>
+                </ul>
+
+                <h3 style="color: var(--text-primary); margin: 3rem 0 2rem; font-weight: 800; font-size: 1.5rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">2. Usage and Licensing</h3>
+                <p style="margin-bottom: 1.5rem;">Nabicous Wallet Elite Edition is licensed for:</p>
+                <ul style="margin-left: 3rem; margin-bottom: 2.5rem; line-height: 1.9;">
+                    <li>Personal and elite cryptocurrency management</li>
+                    <li>Portfolio optimization and lightning trading activities</li>
+                    <li>Modern-resistant security implementation</li>
+                    <li>API integration and development</li>
+                </ul>
+
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; border: 3px solid rgba(0, 128, 255, 0.4); text-align: center;">
+                    <p style="font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">Elite Service Agreement</p>
+                    <p style="font-size: 1.1rem;">This service agreement is effective from the time of purchase and continues throughout your use of Nabicous Wallet elite services.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <button class="modal-close" onclick="closeModal('privacyModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="color: var(--text-primary); margin-bottom: 3rem; text-align: center; font-weight: 800; font-family: 'Orbitron', monospace; text-transform: uppercase;">Privacy Policy</h2>
+            
+            <div style="color: var(--text-secondary); line-height: 1.9; font-size: 1.2rem; font-weight: 600;">
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; margin-bottom: 3rem; border: 3px solid rgba(0, 128, 255, 0.4);">
+                    <p style="margin-bottom: 1.5rem; font-weight: 800; color: var(--text-primary); font-size: 1.2rem;">Last Updated: November 13, 2025</p>
+                    <p>At Nabicous Wallet, we are committed to protecting your privacy and ensuring modern-resistant level security of your personal and financial data. This Privacy Policy explains how we collect, use, and protect your information.</p>
+                </div>
+
+                <h3 style="color: var(--text-primary); margin: 3rem 0 2rem; font-weight: 800; font-size: 1.5rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">1. Information We Collect</h3>
+                <p style="margin-bottom: 1.5rem;">We collect minimal information necessary to provide our lightning services:</p>
+                <ul style="margin-left: 3rem; margin-bottom: 2.5rem; line-height: 1.9;">
+                    <li><strong>Account Information:</strong> Name, email address, phone number for elite modern support</li>
+                    <li><strong>Device Information:</strong> Device ID, firmware version, and usage statistics</li>
+                    <li><strong>AI Analytics:</strong> Portfolio patterns and optimization preferences</li>
+                    <li><strong>Support Communications:</strong> Messages and calls with our elite modern team</li>
+                </ul>
+
+                <h3 style="color: var(--text-primary); margin: 3rem 0 2rem; font-weight: 800; font-size: 1.5rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">2. What We DON'T Collect</h3>
+                <p style="margin-bottom: 1.5rem;">We do not collect or have access to:</p>
+                <ul style="margin-left: 3rem; margin-bottom: 2.5rem; line-height: 1.9;">
+                    <li>Your private keys or encrypted seed phrases</li>
+                    <li>Your cryptocurrency balances or holdings</li>
+                    <li>Transaction details or recipient addresses</li>
+                    <li>Personal financial information beyond what you share</li>
+                </ul>
+
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; border: 3px solid rgba(0, 128, 255, 0.4); text-align: center;">
+                    <p style="font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">Modern Privacy Commitment</p>
+                    <p style="font-size: 1.1rem;">We maintain the highest standards of privacy and modern-resistant level security. Your cryptocurrency data remains under your exclusive control.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div id="cookieModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <button class="modal-close" onclick="closeModal('cookieModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="color: var(--text-primary); margin-bottom: 3rem; text-align: center; font-weight: 800; font-family: 'Orbitron', monospace; text-transform: uppercase;">Cookie Policy</h2>
+            
+            <div style="color: var(--text-secondary); line-height: 1.9; font-size: 1.2rem; font-weight: 600;">
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; margin-bottom: 3rem; border: 3px solid rgba(0, 128, 255, 0.4);">
+                    <p style="margin-bottom: 1.5rem; font-weight: 800; color: var(--text-primary); font-size: 1.2rem;">Last Updated: November 13, 2025</p>
+                    <p>This Cookie Policy explains how Nabicous Wallet ("we", "our" or "us") uses cookies and similar technologies when you visit our website or use our lightning services.</p>
+                </div>
+
+                <h3 style="color: var(--text-primary); margin: 3rem 0 2rem; font-weight: 800; font-size: 1.5rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">1. What Are Cookies</h3>
+                <p style="margin-bottom: 1.5rem;">Cookies are small text files stored on your device when visiting websites. They help us provide you with a better, faster, and more secure lightning experience:</p>
+                <ul style="margin-left: 3rem; margin-bottom: 2.5rem; line-height: 1.9;">
+                    <li>Remembering your preferences and settings</li>
+                    <li>Ensuring website functionality and modern security features</li>
+                    <li>Analyzing website performance and optimization</li>
+                    <li>Personalizing content and lightning features</li>
+                </ul>
+
+                <div style="background: rgba(0, 128, 255, 0.15); padding: 2.5rem; border-radius: 20px; border: 3px solid rgba(0, 128, 255, 0.4); text-align: center;">
+                    <p style="font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; font-family: 'Orbitron', monospace; text-transform: uppercase;">Modern Cookie Management</p>
+                    <p style="font-size: 1.1rem;">We use cookies responsibly to enhance your lightning cryptocurrency management experience while respecting your privacy choices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://jazirexwallet.com/#website",
+                "url": "https://jazirexwallet.com/",
+                "name": "Nabicous Wallet - Next-Generation Cryptocurrency Hardware Wallet",
+                "description": "Elite cryptocurrency hardware wallet with modern-resistant security, AI-powered analytics, and lightning features for elite digital asset investors.",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "https://jazirexwallet.com/search?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://jazirexwallet.com/#organization",
+                "name": "Nabicous Wallet",
+                "url": "https://jazirexwallet.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://jazirexwallet.com/logo.png"
+                },
+                "sameAs": [
+                    "https://twitter.com/jazirexwallet",
+                    "https://telegram.me/jazirexwallet"
+                ]
+            },
+            {
+                "@type": "Product",
+                "name": "Nabicous Wallet Elite",
+                "description": "Elite cryptocurrency hardware wallet with advanced cryptographic protocols and AI-powered lightning analytics",
+                "brand": {
+                    "@type": "Brand",
+                    "name": "Nabicous Wallet"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "399",
+                    "priceCurrency": "EUR",
+                    "availability": "https://schema.org/InStock"
+                },
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.98",
+                    "reviewCount": "34250",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                },
+                "category": "Elite Cryptocurrency Hardware Wallet"
+            }
+        ]
+    }
+    </script>
+
+    <script type="module">
+        // Device carousel functionality
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const slides = document.getElementById('deviceSlides');
+            const translateValue = -currentSlide * 100;
+            slides.style.transform = `translateX(${translateValue}%)`;
+        }
+
+        // Auto-play carousel
+        setInterval(nextSlide, 5000);
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Modal functions
+        function openProductModal() {
+            const modal = document.getElementById('productModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // FAQ toggle function
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current item
+            if (!isActive) {
+                answer.classList.add('active');
+                element.classList.add('active');
+            }
+        }
+
+        // Process purchase form
+        function processPurchase(event) {
+            event.preventDefault();
+            
+            const button = event.target.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            button.disabled = true;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                closeModal('productModal');
+                document.getElementById('successModal').classList.add('active');
+                
+                // Reset form
+                document.getElementById('purchaseForm').reset();
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 2500);
+        }
+
+        // Submit contact form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const button = event.target.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            button.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                document.getElementById('contactSuccessModal').classList.add('active');
+                document.getElementById('contactForm').reset();
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList && e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Animation on scroll
+        function checkAnimations() {
+            const elements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 120;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAnimations();
+            window.addEventListener('scroll', checkAnimations);
+        });
+
+        // Card number formatting
+        document.addEventListener('DOMContentLoaded', function() {
+            const cardNumberInput = document.getElementById('cardNumber');
+            
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    if (formattedValue.length > 19) {
+                        formattedValue = formattedValue.substr(0, 19);
+                    }
+                    e.target.value = formattedValue;
+                });
+            }
+            
+            // CVV formatting
+            const cvvInput = document.getElementById('cvv');
+            if (cvvInput) {
+                cvvInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+            }
+        });
+
+        // Cookie Management System
+        function setCookie(name, value, days) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/;SameSite=Strict;Secure`;
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function acceptCookies() {
+            setCookie('delonix_consent', 'accepted', 365);
+            setCookie('delonix_timestamp', Date.now(), 365);
+            hideCookieBanner();
+            showNotification('🔥 Cookies accepted! All blazing features now enabled.', 'success');
+            enableCookies();
+        }
+
+        function declineCookies() {
+            setCookie('delonix_consent', 'declined', 365);
+            setCookie('delonix_timestamp', Date.now(), 365);
+            hideCookieBanner();
+            showNotification('🛡️ Cookies declined. Some features may be limited.', 'info');
+            disableNonEssentialCookies();
+        }
+
+        function hideCookieBanner() {
+            const banner = document.getElementById('cookieBanner');
+            if (banner) {
+                banner.classList.remove('show');
+                setTimeout(() => {
+                    if (banner) {
+                        banner.style.display = 'none';
+                    }
+                }, 400);
+            }
+        }
+
+        function showCookieBanner() {
+            const banner = document.getElementById('cookieBanner');
+            if (banner) {
+                banner.style.display = 'block';
+                setTimeout(() => {
+                    if (banner) {
+                        banner.classList.add('show');
+                    }
+                }, 100);
+            }
+        }
+
+        function checkCookieConsent() {
+            const consent = getCookie('delonix_consent');
+            const timestamp = getCookie('delonix_timestamp');
+            
+            if (!consent || !timestamp) {
+                setTimeout(() => {
+                    showCookieBanner();
+                }, 1800);
+                return;
+            }
+            
+            const consentTime = parseInt(timestamp);
+            const now = Date.now();
+            const oneYear = 365 * 24 * 60 * 60 * 1000;
+            
+            if (now - consentTime > oneYear) {
+                setTimeout(() => {
+                    showCookieBanner();
+                }, 1800);
+                return;
+            }
+            
+            if (consent === 'accepted') {
+                enableCookies();
+            } else if (consent === 'declined') {
+                disableNonEssentialCookies();
+            }
+        }
+
+        function enableCookies() {
+            if (typeof gtag !== 'undefined') {
+                gtag('consent', 'update', {
+                    'analytics_storage': 'granted',
+                    'functionality_storage': 'granted',
+                    'security_storage': 'granted',
+                    'personalization_storage': 'granted'
+                });
+            }
+            
+            localStorage.setItem('delonix_features', 'enabled');
+            console.log('🔥 Cookies and analytics enabled');
+        }
+
+        function disableNonEssentialCookies() {
+            if (typeof gtag !== 'undefined') {
+                gtag('consent', 'update', {
+                    'analytics_storage': 'denied',
+                    'functionality_storage': 'denied',
+                    'personalization_storage': 'denied'
+                });
+            }
+            
+            localStorage.removeItem('delonix_features');
+            console.log('🛡️ Non-essential cookies disabled');
+        }
+
+        // Initialize cookie system
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                checkCookieConsent();
+            }, 1200);
+        });
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'var(--gradient-primary)' : 
+                           type === 'info' ? 'var(--gradient-secondary)' : 
+                           'var(--gradient-accent)';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 120px;
+                right: 30px;
+                background: ${bgColor};
+                color: white;
+                padding: 1.5rem 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0, 128, 255, 0.4);
+                z-index: 10001;
+                font-weight: 800;
+                font-family: 'Rajdhani', sans-serif;
+                animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                max-width: 400px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                backdrop-filter: blur(20px);
+            `;
+            
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 500);
+            }, 4500);
+        }
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(120px) scale(0.8);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0) scale(1);
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    opacity: 1;
+                    transform: translateX(0) scale(1);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(120px) scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Make functions global
+        window.nextSlide = nextSlide;
+        window.previousSlide = previousSlide;
+        window.scrollToSection = scrollToSection;
+        window.openProductModal = openProductModal;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.toggleFaq = toggleFaq;
+        window.processPurchase = processPurchase;
+        window.submitContactForm = submitContactForm;
+        window.acceptCookies = acceptCookies;
+        window.declineCookies = declineCookies;
+
+        // Scroll effects
+        let ticking = false;
+        
+        function updateScrollEffects() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.gradient-bg');
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.03}px)`;
+            }
+            
+            ticking = false;
+        }
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', requestTick);
+	</script>
+</body>
+</html>
